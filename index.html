@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Recipes</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet"/>
+
+</head>
+
+<body class="bg-base-200 p-10">
+
+<h1 class="text-5xl font-bold mb-10">Recipes</h1>
+
+<div id="recipes" class="space-y-10"></div>
+
+<script>
+
+fetch("https://dummyjson.com/recipes")
+.then(res => res.json())
+.then(data => {
+
+const recipes = data.recipes
+
+document.getElementById("recipes").innerHTML = recipes.map(recipe => `
+
+<div class="card bg-base-100 shadow-xl">
+
+<figure>
+<img src="${recipe.image}" class="w-full h-72 object-cover">
+</figure>
+
+<div class="card-body">
+
+<h2 class="card-title text-2xl">${recipe.name}</h2>
+
+<div class="flex gap-3 flex-wrap">
+
+<span class="badge badge-primary badge-lg">${recipe.cuisine}</span>
+
+<span class="badge badge-secondary badge-lg">${recipe.difficulty}</span>
+
+<span class="badge badge-accent badge-lg">
+${recipe.caloriesPerServing} kcal
+</span>
+
+</div>
+
+<p class="text-gray-500 mt-2">
+Prep: ${recipe.prepTimeMinutes} min |
+Cook: ${recipe.cookTimeMinutes} min |
+Servings: ${recipe.servings}
+</p>
+
+<div class="flex items-center gap-2 mt-2">
+
+<div class="rating rating-md rating-half">
+
+<input type="radio" class="rating-hidden"/>
+
+${[1,2,3,4,5].map(i=>`
+<input type="radio"
+class="mask mask-star-2 bg-orange-400"
+${recipe.rating >= i ? "checked" : ""}/>
+`).join("")}
+
+</div>
+
+<span class="text-gray-500">
+(${recipe.rating}) - ${recipe.reviewCount} reviews
+</span>
+
+</div>
+
+<div class="flex gap-2 flex-wrap mt-3">
+
+${recipe.tags.map(tag => `
+<span class="badge badge-outline">${tag}</span>
+`).join("")}
+
+</div>
+
+</div>
+
+</div>
+
+`).join("")
+
+})
+
+</script>
+
+</body>
+</html>
